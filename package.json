@@ -1,0 +1,28 @@
+{
+  "name": "@jfairbairn/socratic",
+  "version": "0.1.0",
+  "description": "Socratic design skills for the pi coding agent: interview-driven capture of project vision, behaviour, architecture, stack, and principles into durable design notes that brief pi-bdd.",
+  "keywords": [
+    "pi-package",
+    "design",
+    "socratic",
+    "bdd"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jfairbairn/socratic.git"
+  },
+  "author": "James Fairbairn",
+  "license": "MIT",
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": "*"
+  }
+}
