@@ -91,5 +91,5 @@ OR
 ## After writing
 
 - Tell the user the file is written and remind them pi-bdd will pick it up on its next invocation.
-- If `## Open` items remain in the relevant stack notes, surface them — writing the config doesn't close them, it just captures the current-best snapshot.
+- If `## Open` or `## Deferred` items remain in the relevant stack notes, surface them — writing the config doesn't close them, it just captures the current-best snapshot. A deferred item is not a gap in the config; note it and move on.
 - If the user later changes stack decisions, this skill can be re-invoked to update the config; treat updates the same as creates.

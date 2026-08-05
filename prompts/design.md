@@ -1,6 +1,6 @@
 ---
 name: design
-description: Enter (or resume) the Socratic design conversation for this project. Captures vision, candidate slices, and decisions into design/ notes that pi-bdd can later consume.
+description: Enter (or resume) the Socratic design conversation for this project. Captures vision, candidate slices, decisions, and deliberate deferrals into design/ notes that pi-bdd can later consume.
 ---
 
 Load the `socratic-design` skill and follow it. The skill will:

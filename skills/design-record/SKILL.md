@@ -1,6 +1,6 @@
 ---
 name: design-record
-description: Writes and (more often) updates design notes in design/. Defines the filename convention, the freeform body shape, the optional ## Open section, and the rules for vision vs thread notes. Load whenever the Socratic design conversation produces material that should be captured.
+description: Writes and (more often) updates design notes in design/. Defines the filename convention, the freeform body shape, the optional ## Open / ## Deferred / ## Delegated sections, and the rules for vision vs thread notes. Load whenever the Socratic design conversation produces material that should be captured.
 ---
 
 # design-record
@@ -40,14 +40,24 @@ current thinking; any context they gave; anything you researched
 and what you found; references to related notes by filename.>
 
 ## Open
-- <unresolved sub-question or decision>
+- <unresolved, unexamined sub-question or decision>
 - <another, if any>
+
+## Deferred
+- <question> — revisit when <trigger condition>
+
+## Delegated
+- <decision> — delegated to the build loop<, within: <constraints>>
 ```
 
 Rules:
 
 - **No frontmatter.** Plain markdown.
-- **`## Open` is optional but conventional.** Include it only when the note actually has unresolved threads. A note without `## Open` is complete-as-of-now (which is *not* the same as "permanently decided").
+- **The three tails are optional but conventional.** When present they come last, in this order: `## Open`, `## Deferred`, `## Delegated`. Include each only when the note has content for it.
+- **`## Open` means unresolved *and unexamined*** — nobody has yet chosen what to do about it. A note without `## Open` is complete-as-of-now (which is *not* the same as "permanently decided").
+- **`## Deferred` means examined and deliberately left undecided.** Every entry carries a trigger: the condition under which it should be revisited ("revisit when we have a second output format"). A deferred item is not unfinished work — it is finished work whose output was "not now, revisit when X." Write about it with the same respect as a settled decision.
+- **`## Delegated` means handed to the build loop to decide in flight**, within any constraints the user stated ("any test framework is fine as long as it runs under `npm test`"). Delegated items have left the design phase.
+- **A `## Deferred` entry without a trigger is incomplete.** Surface it and ask; never silently accept it, and never invent a trigger the user didn't give.
 - **Cite, don't confabulate.** If you write something as known, it must be grounded — either the user said it, or you researched it (and the note should say where), or it's recorded in another note (and the note should reference that filename).
 - **Honest gaps over fluent prose.** Better to write "the user hasn't said how this is persisted" than to imagine a persistence story.
 
@@ -71,9 +81,19 @@ A thread = one coherent question and its accreted answer. Examples:
 - `0003-error-handling-policy.md`
 - `0004-build-output-format.md`
 
-Threads can be in any state: pure question, question + research findings, question + decision + rationale, or question + superseded-decision + new-decision. The body's prose carries the state; no metadata field is needed.
+Threads can be in any state: pure question, question + research findings, question + decision + rationale, question + superseded-decision + new-decision, question + deliberate deferral (with trigger), or question + delegation (with constraints). The body's prose carries the state; no metadata field is needed.
 
 When a thread's decision is superseded, do not create a new file. Update the existing one: keep the old decision visible (under a heading like `## Previous decision (superseded YYYY-MM-DD)`) and write the new one above. Git carries the diff.
+
+## Moving between dispositions
+
+Items move between the tails as the conversation progresses. Every move is an update to the existing note, consistent with updates-being-the-common-case.
+
+- **Open → Deferred.** The user examines an open item and chooses not to decide it yet. Record the trigger they gave.
+- **Open → Delegated.** The user hands it to implementation. Record any constraints they stated.
+- **Deferred → Open (reactivation).** A trigger condition fires. You may observe that a trigger appears met and *offer* reactivation; you never reactivate unilaterally.
+- **Deferred or Delegated → Decided.** As normal, when the user decides. Remove the entry from its tail and write the decision into the body.
+- **Delegated → Decided during implementation.** When the build loop decides a delegated item in flight, move it out of `## Delegated` and record the decision in the body, marked with the roadmap item it was decided during (e.g. "decided during implementation of 03-export-json"). The build loop does not halt for delegated decisions — deciding them is what delegation asked for.
 
 ## Research findings
 
@@ -82,6 +102,8 @@ When the user asks a question you don't know the answer to (especially stack/too
 ## What you never write
 
 - A Decision the user hasn't made.
+- A deferral or delegation the user hasn't chosen. Moving an item to `## Deferred` to tidy the list is fabricating a decision, exactly like writing a Decision the user hasn't made. Open items are allowed to stay open.
+- A trigger condition the user didn't give.
 - An assumption presented as a fact.
 - Sections required by template that the note doesn't actually have content for.
 - Anything in `AGENTS.md` after the first-use suggestion (which is the orchestrator's job, not this skill's).
